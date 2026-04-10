@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+<h2>Printing Shop</h2>
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<a href="{% url 'add_order' %}">Add Order</a>
+<a href="{% url 'orders' %}">Orders</a>
+</div>
+
+<div class="main">
+
+<h2>Orders</h2>
+
+<form method="GET">
+<input type="text" name="search" placeholder="Search" value="{{ search }}">
+
+<select name="status">
+<option value="">All</option>
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+
+<button>Apply</button>
+</form>
+
+<br>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Product</th>
+<th>Qty</th>
+<th>Price (₹)</th>
+<th>Total (₹)</th>
+<th>Status</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+<td>{{ order.customer_name }}</td>
+<td>{{ order.product }}</td>
+<td>{{ order.quantity }}</td>
+<td>₹{{ order.price_per_unit }}</td>
+<td>₹{{ order.total_amount }}</td>
+
+<td>
+<form action="{% url 'update_status' order.id %}" method="POST">
+{% csrf_token %}
+<select name="status" onchange="this.form.submit()">
+<option {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
+<option {% if order.status == "In Progress" %}selected{% endif %}>In Progress</option>
+<option {% if order.status == "Completed" %}selected{% endif %}>Completed</option>
+</select>
+</form>
+</td>
+
+<td>{{ order.created_at }}</td>
+
+<td>
+<a class="btn-delete" href="{% url 'delete_order' order.id %}">Delete</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

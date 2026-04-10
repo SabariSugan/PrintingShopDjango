@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+<h2>Printing Shop</h2>
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<a href="{% url 'add_order' %}">Add Order</a>
+<a href="{% url 'orders' %}">Orders</a>
+</div>
+
+<div class="main">
+
+<h2>Add Order</h2>
+
+<form method="POST" action="{% url 'add_order' %}">
+{% csrf_token %}
+
+<label>Name</label>
+<input type="text" name="name" required>
+
+<label>Product</label>
+<select name="product" required>
+<option>Greeting Card</option>
+<option>Visiting Card</option>
+<option>Wedding Card</option>
+<option>Poster</option>
+<option>Banner</option>
+</select>
+
+<label>Quantity</label>
+<input type="number" name="quantity" required>
+
+<label>Price per unit (₹)</label>
+<input type="number" name="price" required>
+
+<br><br>
+<button type="submit">Add</button>
+
+</form>
+
+<p style="color:red;">{{ error }}</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
